@@ -93,5 +93,51 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "1a10be7017daed386f0c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Grievances"
+              }
+            },
+            "Property": "Closing Note Type"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "ba213f55013bf05e8103",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Grievances"
+              }
+            },
+            "Property": "Low Rating Rate"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "78897789fa732901a33f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Grievances"
+              }
+            },
+            "Property": "Rated Closed Complaints"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

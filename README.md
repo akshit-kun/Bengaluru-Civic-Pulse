@@ -11,7 +11,36 @@
 ![Rows](https://img.shields.io/badge/rows-13.15_lakh-2ea44f)
 ![Data licence](https://img.shields.io/badge/data-ODbL--1.0-blue)
 
+<img src="docs/1-overview.jpg" alt="Overview page of the Bengaluru Civic Pulse Power BI dashboard" width="900">
+
 </div>
+
+---
+
+## 🛠️ Tools used
+
+| Stage | Tool | What it did |
+|---|---|---|
+| 1. Get the data | **Python** | Loaded 13.16 lakh raw complaint records from a public Parquet file |
+| 2. Clean and shape | **DuckDB SQL** (run from Python) | Fixed bad dates, grouped statuses, tidied categories, tagged ward layouts, classified free-text closing notes, removed staff names |
+| 3. Test the cleaning | **Python `assert` self-checks** | Stops the pipeline if row counts, IDs, ward counts or the text classifier look wrong |
+| 4. Model | **Power BI semantic model (TMDL)** | Two-table import model with 13 **DAX** measures |
+| 5. Visualise | **Power BI Desktop** | 4-page interactive report with slicers by year, zone and ward layout |
+| 6. Version control | **Git + GitHub**, Power BI **PBIP** format | Every visual and measure is a readable text file, so changes show up in diffs |
+
+## 🎯 For recruiters: what this project shows
+
+| Skill | Where you can see it |
+|---|---|
+| **Asking a sharp business question** | One question drives the whole project: is "Closed" really fixed? ([The question](#-the-question)) |
+| **SQL on 1M+ rows** | Window functions, CTEs, regex cleaning and reusable macros in DuckDB ([`clean_grievances.py`](scripts/clean_grievances.py)) |
+| **Messy real-world data** | 972 impossible dates, 9 status labels, 489 ward names for 198 wards, typo-ridden free text ([Data cleaning](#-data-cleaning)) |
+| **Text classification** | Rule-based tagging of free-text closing notes, tested against known examples (English and Kannada) |
+| **Data modelling and DAX** | 13 measures, including a small-sample guard that hides rates based on fewer than 100 ratings ([All 13 DAX measures](#-data-cleaning)) |
+| **Dashboard design** | 4 focused pages, each answering one question ([The dashboard](#-the-dashboard)) |
+| **Statistical honesty** | Flags selection bias (only 3.3% of closures are rated) and partial months instead of hiding them |
+| **Data ethics** | Staff names stripped; open-data licence (ODbL) respected and credited |
+| **Reproducibility** | Scripted pipeline, automatic self-checks, and Power BI saved as code (PBIP) |
 
 ---
 
@@ -28,18 +57,33 @@ But closed by whom, and fixed for whom? When a complaint is closed, the citizen 
 | 1 | **38.6% of rated "Closed" complaints got only 1 or 2 stars.** More than one in three citizens who rated a closed complaint were unhappy with it. |
 | 2 | **The closing note tells you nothing.** The same one-word notes ("attended", "resolved", "cleared") top the list for both 1–2 star *and* 4–5 star complaints. "Attended" alone closes 3,234 low-rated and 5,923 high-rated complaints. |
 | 3 | **Some complaints are closed with only a promise.** Notes such as *"action will be taken"* and *"action initiated"* appear **592 times** among the most common notes on rated, closed complaints. The complaint is closed before the work is done. |
-| 4 | **Caveat:** only about **3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
+| 4 | **The monsoon doubles road complaints.** Road, pothole and drain complaints peak in **August at more than twice April's level**. Potholes are the single biggest road problem. |
+| 5 | **Complaint volume has surged.** Monthly complaints stayed near 10K until 2024, then climbed to a peak of about 47K in mid-2025. |
+| ⚠️ | **Caveat:** only **3.3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
 
 ## 📊 The dashboard
 
 A four-page Power BI report built on a two-table import model with 13 DAX measures.
 
-| Page | What it answers |
-|---|---|
-| **Overview** | How many complaints, which channels citizens use to file them, what they are about, and how volume moved month by month. Filter by year and zone. |
-| **Wards and Zones** | Which zones get the most complaints and which reject the most. A ward scorecard ranks every ward by volume, closure rate, rejection rate and low-rating rate. |
-| **Closed is not Fixed** | The core question. Low-rating rate, rating coverage, the share of closures with a one-line note, low ratings by category, and the most common closing notes side by side for unhappy and happy citizens. |
-| **Monsoon Effect** | Do road, pothole and storm-drain complaints rise with the rains? Average complaints per calendar month, the monthly trend, and the top road and drain problems. |
+### 1. Overview
+How many complaints, which channels citizens use to file them, what they are about, and how volume moved month by month. Filter by year and zone.
+
+<img src="docs/1-overview.jpg" alt="Overview page: 13,15,533 complaints, 93.4% closure rate, monthly trend, channels and categories" width="900">
+
+### 2. Wards and Zones
+Which zones get the most complaints and which reject the most. A ward scorecard ranks every ward by volume, closure rate, rejection rate and low-rating rate.
+
+<img src="docs/2-wards-and-zones.jpg" alt="Wards and Zones page: complaints and rejection rate by zone, and a ward scorecard" width="900">
+
+### 3. Closed is not Fixed
+The core question. Low-rating rate, rating coverage, the share of closures with a one-line note, low ratings by category, and the most common closing notes for unhappy and happy citizens.
+
+<img src="docs/3-closed-is-not-fixed.jpg" alt="Closed is not Fixed page: 38.6% low rating rate, low ratings by category, closing note analysis" width="900">
+
+### 4. Monsoon Effect
+Do road, pothole and storm-drain complaints rise with the rains? Average complaints per calendar month, the monthly trend, and the top road and drain problems.
+
+<img src="docs/4-monsoon-effect.jpg" alt="Monsoon Effect page: road and drain complaints peak in August; potholes are the top problem" width="900">
 
 **Small-sample guard:** low-rating rates are only shown where a category or ward has 100+ ratings, so a ward with three angry ratings can't top the chart.
 
@@ -101,6 +145,7 @@ Every fix is in [`scripts/clean_grievances.py`](scripts/clean_grievances.py), an
 ├── scripts/
 │   ├── clean_grievances.py               # cleaning pipeline with self-checks
 │   └── build_pbip.py                     # generates the Power BI model and pages as code
+├── docs/                                 # dashboard screenshots
 ├── Bengaluru Civic Pulse.pbip            # open this in Power BI Desktop
 ├── Bengaluru Civic Pulse.SemanticModel/  # data model (TMDL)
 └── Bengaluru Civic Pulse.Report/         # report pages and visuals (PBIR)
