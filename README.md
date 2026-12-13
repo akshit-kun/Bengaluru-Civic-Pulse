@@ -17,7 +17,7 @@
 
 ---
 
-## 🛠️ Tools used
+##  Tools used
 
 | Stage | Tool | What it did |
 |---|---|---|
@@ -28,7 +28,7 @@
 | 5. Visualise | **Power BI Desktop** | 4-page interactive report with slicers by year, zone and ward layout |
 | 6. Version control | **Git + GitHub**, Power BI **PBIP** format | Every visual and measure is a readable text file, so changes show up in diffs |
 
-## 🎯 For recruiters: what this project shows
+##  For recruiters: what this project shows
 
 | Skill | Where you can see it |
 |---|---|
@@ -44,13 +44,13 @@
 
 ---
 
-## 📌 The question
+##  The question
 
 Bengaluru's municipal corporation (BBMP) runs **Sahaaya**, a portal where citizens report potholes, garbage, broken streetlights and blocked drains. Nearly every complaint ends up marked **"Closed"**.
 
 But closed by whom, and fixed for whom? When a complaint is closed, the citizen can rate the outcome from 1 to 5 stars, and staff write a closing note. This project uses those two signals to test whether **"Closed" means the citizen got what they needed.**
 
-## 💡 Key findings
+##  Key findings
 
 | | Finding |
 |:-:|---|
@@ -59,9 +59,9 @@ But closed by whom, and fixed for whom? When a complaint is closed, the citizen 
 | 3 | **Some complaints are closed with only a promise.** Notes such as *"action will be taken"* and *"action initiated"* appear **592 times** among the most common notes on rated, closed complaints. The complaint is closed before the work is done. |
 | 4 | **The monsoon doubles road complaints.** Road, pothole and drain complaints peak in **August at more than twice April's level**. Potholes are the single biggest road problem. |
 | 5 | **Complaint volume has surged.** Monthly complaints stayed near 10K until 2024, then climbed to a peak of about 47K in mid-2025. |
-| ⚠️ | **Caveat:** only **3.3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
+|  | **Caveat:** only **3.3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
 
-## 📊 The dashboard
+##  The dashboard
 
 A four-page Power BI report built on a two-table import model with 13 DAX measures.
 
@@ -101,7 +101,7 @@ flowchart LR
 
 The Power BI project is saved in the **PBIP** text format, so the model (`.tmdl`) and every visual (`visual.json`) are readable, diffable files rather than one opaque `.pbix`.
 
-## 🧹 Data cleaning
+##  Data cleaning
 
 Every fix is in [`scripts/clean_grievances.py`](scripts/clean_grievances.py), and the script stops with an error if a check fails.
 
@@ -151,7 +151,7 @@ Every fix is in [`scripts/clean_grievances.py`](scripts/clean_grievances.py), an
 └── Bengaluru Civic Pulse.Report/         # report pages and visuals (PBIR)
 ```
 
-## ▶️ Run it yourself
+##  Run it yourself
 
 1. **Open the dashboard:** open `Bengaluru Civic Pulse.pbip` in Power BI Desktop. The data paths in `Bengaluru Civic Pulse.SemanticModel/definition/tables/*.tmdl` point to `C:\Users\Dell\Desktop\Bengaluru-Civic-Pulse\data`. Change them to where you cloned the repo, then refresh.
 2. **Rebuild the clean data (optional):** download the raw parquet from [Vonter/bbmp-citizen-grievances](https://github.com/Vonter/bbmp-citizen-grievances), then:
@@ -162,7 +162,7 @@ Every fix is in [`scripts/clean_grievances.py`](scripts/clean_grievances.py), an
 
 > `build_pbip.py` deletes and recreates the folder you give it. Point it at an empty output folder, never the repo itself.
 
-## 📚 Data and credits
+##  Data and credits
 
 - **Source:** BBMP Sahaaya 2.0 citizen grievances, compiled by Vivek Matthew in [Vonter/bbmp-citizen-grievances](https://github.com/Vonter/bbmp-citizen-grievances) from the Bengaluru Smart City Limited website. Also on [data.opencity.in](https://data.opencity.in).
 - **Licence:** the source data is released under the [Open Database License (ODbL-1.0)](https://opendatacommons.org/licenses/odbl/1-0/). The cleaned data in `data/` is a derived database and is shared under the same licence.
