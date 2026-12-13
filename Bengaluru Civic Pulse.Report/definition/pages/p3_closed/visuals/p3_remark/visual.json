@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_remark",
+  "position": {
+    "x": 650,
+    "y": 220,
+    "z": 0,
+    "height": 280,
+    "width": 610,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Closing Note Type"
+                }
+              },
+              "queryRef": "Grievances.Closing Note Type",
+              "nativeQueryRef": "Closing Note Type",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Rated Closed Complaints"
+                }
+              },
+              "queryRef": "Grievances.Rated Closed Complaints",
+              "nativeQueryRef": "Rated Closed Complaints"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Low Rating Rate"
+                }
+              },
+              "queryRef": "Grievances.Low Rating Rate",
+              "nativeQueryRef": "Low Rating Rate"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Does a detailed closing note help?'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

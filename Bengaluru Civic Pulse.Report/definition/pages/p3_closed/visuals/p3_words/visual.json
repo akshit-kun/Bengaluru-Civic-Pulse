@@ -1,0 +1,106 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "p3_words",
+  "position": {
+    "x": 20,
+    "y": 515,
+    "z": 0,
+    "height": 190,
+    "width": 1240,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Remarks"
+                    }
+                  },
+                  "Property": "Rating Band"
+                }
+              },
+              "queryRef": "Remarks.Rating Band",
+              "nativeQueryRef": "Rating Band"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Remarks"
+                    }
+                  },
+                  "Property": "Closing Note"
+                }
+              },
+              "queryRef": "Remarks.Closing Note",
+              "nativeQueryRef": "Closing Note"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Remarks"
+                    }
+                  },
+                  "Property": "Complaints"
+                }
+              },
+              "queryRef": "Remarks.Complaints",
+              "nativeQueryRef": "Complaints"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Remarks"
+                  }
+                },
+                "Property": "Complaints"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Most common closing notes on rated complaints'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

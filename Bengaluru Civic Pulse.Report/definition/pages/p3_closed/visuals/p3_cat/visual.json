@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "p3_cat",
+  "position": {
+    "x": 20,
+    "y": 220,
+    "z": 0,
+    "height": 280,
+    "width": 610,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "clusteredBarChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "Grievances.Category",
+              "nativeQueryRef": "Category",
+              "active": true
+            }
+          ]
+        },
+        "Tooltips": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Rated Closed Complaints"
+                }
+              },
+              "queryRef": "Grievances.Rated Closed Complaints",
+              "nativeQueryRef": "Rated Closed Complaints"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Grievances"
+                    }
+                  },
+                  "Property": "Low Rating Rate (100+ ratings)"
+                }
+              },
+              "queryRef": "Grievances.Low Rating Rate (100+ ratings)",
+              "nativeQueryRef": "Low Rating Rate (100+ ratings)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Grievances"
+                  }
+                },
+                "Property": "Low Rating Rate (100+ ratings)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Closed but rated 1-2 stars, by category (100+ ratings only)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

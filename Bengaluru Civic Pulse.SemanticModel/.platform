@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Bengaluru Civic Pulse"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ff3af794-dd75-40ec-a72f-e65716c7c800"
+  }
+}

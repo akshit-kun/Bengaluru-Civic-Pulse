@@ -1,0 +1,32 @@
+table Remarks
+	lineageTag: 2e1fa3b1-8803-4b17-ae12-5c58c56718d2
+
+	column 'Rating Band'
+		dataType: string
+		lineageTag: 6d33e665-9a63-4181-8d54-1319b9e7494f
+		summarizeBy: none
+		sourceColumn: rating_band
+
+	column 'Closing Note'
+		dataType: string
+		lineageTag: 76dcd220-21c3-4d84-b394-f5d7e04d7b4a
+		summarizeBy: none
+		sourceColumn: remark
+
+	column Complaints
+		dataType: int64
+		formatString: #,0
+		lineageTag: 5da68b80-50f7-4388-b32c-23bbcad3ccf6
+		summarizeBy: sum
+		sourceColumn: complaints
+
+	partition Remarks = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Dell\Desktop\Bengaluru-Civic-Pulse\data\closing_remarks_by_rating.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Typed = Table.TransformColumnTypes(Promoted, {{"rating_band", type text}, {"remark", type text}, {"complaints", Int64.Type}})
+				in
+				    Typed
+

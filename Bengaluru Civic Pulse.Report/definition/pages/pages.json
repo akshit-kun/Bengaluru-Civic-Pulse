@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "p1_overview",
+    "p2_wards",
+    "p3_closed",
+    "p4_monsoon"
+  ],
+  "activePageName": "p3_closed"
+}

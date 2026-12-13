@@ -1,0 +1,51 @@
+rating_band,remark,complaints
+High (4-5 stars),attended,5923
+High (4-5 stars),resolved,3439
+High (4-5 stars),clear,2138
+High (4-5 stars),cleared,1639
+High (4-5 stars),closed,679
+High (4-5 stars),close,609
+High (4-5 stars),complaint attended,514
+High (4-5 stars),atteded,302
+High (4-5 stars),complaint cleared,226
+High (4-5 stars),complaint resolved,201
+High (4-5 stars),complaint clear,157
+High (4-5 stars),action will be taken,155
+High (4-5 stars),attend,155
+High (4-5 stars),clear sir,127
+High (4-5 stars),the complaint has been resolved,108
+High (4-5 stars),action initiated,107
+High (4-5 stars),solved,104
+High (4-5 stars),cleard,76
+High (4-5 stars),c,70
+High (4-5 stars),resloved,65
+High (4-5 stars),ok,52
+High (4-5 stars),complaint attended and cleared,49
+High (4-5 stars),resolve,49
+High (4-5 stars),cleared sir,48
+High (4-5 stars),resaloved,45
+Low (1-2 stars),attended,3234
+Low (1-2 stars),resolved,2261
+Low (1-2 stars),cleared,1222
+Low (1-2 stars),clear,1221
+Low (1-2 stars),closed,687
+Low (1-2 stars),close,463
+Low (1-2 stars),complaint attended,315
+Low (1-2 stars),action initiated,231
+Low (1-2 stars),complaint cleared,160
+Low (1-2 stars),complaint resolved,142
+Low (1-2 stars),solved,127
+Low (1-2 stars),the complaint has been resolved,122
+Low (1-2 stars),c,115
+Low (1-2 stars),action will be taken,99
+Low (1-2 stars),ok,97
+Low (1-2 stars),complaint clear,94
+Low (1-2 stars),attend,86
+Low (1-2 stars),complete attend,64
+Low (1-2 stars),attendant the complaint,54
+Low (1-2 stars),a,53
+Low (1-2 stars),clear sir,53
+Low (1-2 stars),resloved,44
+Low (1-2 stars),no,44
+Low (1-2 stars),atteded,41
+Low (1-2 stars),completed,38

@@ -1,0 +1,190 @@
+table Grievances
+	lineageTag: adcf9997-0bb8-4dcf-a861-1343674feb6a
+
+	measure 'Total Complaints' = COUNTROWS(Grievances)
+		formatString: #,0
+		lineageTag: aa152c22-0b45-485d-b636-6a28c85dae6d
+
+	measure 'Closed Complaints' = CALCULATE([Total Complaints], Grievances[Status Group] = "Closed")
+		formatString: #,0
+		lineageTag: fe7a0deb-1940-440f-a358-76baac17280b
+
+	measure 'Open Complaints' = CALCULATE([Total Complaints], Grievances[Status Group] = "Open")
+		formatString: #,0
+		lineageTag: 93517aa8-058c-4384-9515-6640987db470
+
+	measure 'Closure Rate' = DIVIDE([Closed Complaints], [Total Complaints])
+		formatString: 0.0%
+		lineageTag: df3442e2-8122-40d5-9e69-0e0470b9fd2e
+
+	measure 'Rejection Rate' = DIVIDE(CALCULATE([Total Complaints], Grievances[Status Group] = "Rejected / Not relevant"), [Total Complaints])
+		formatString: 0.0%
+		lineageTag: 389ebad5-be85-47ca-96e2-3cfc9b2dd33b
+
+	measure 'Rated Closed Complaints' = CALCULATE(COUNT(Grievances[Rating]), Grievances[Status Group] = "Closed")
+		formatString: #,0
+		lineageTag: bb3d5a90-fc39-46db-8cc3-829861f23f51
+
+	measure 'Low Rating Rate' = DIVIDE(CALCULATE([Total Complaints], Grievances[Status Group] = "Closed", Grievances[Low Rating Flag] = 1), [Rated Closed Complaints])
+		formatString: 0.0%
+		lineageTag: 24187e7e-b89f-4021-bfba-43dbd114ecee
+
+	measure 'Rating Coverage' = DIVIDE([Rated Closed Complaints], [Closed Complaints])
+		formatString: 0.0%
+		lineageTag: 2a44a82b-e60a-4608-882c-2a54178c6013
+
+	measure 'Average Rating' = CALCULATE(AVERAGE(Grievances[Rating]), Grievances[Status Group] = "Closed")
+		formatString: 0.00
+		lineageTag: c12f1ba3-d9ff-4280-b765-e0ace92f004f
+
+	measure 'One-liner Closure Share' = DIVIDE(CALCULATE([Total Complaints], Grievances[Status Group] = "Closed", Grievances[Closing Note Type] = "Generic (one-liner)"), [Closed Complaints])
+		formatString: 0.0%
+		lineageTag: 3994447e-0103-4c8f-bd86-351b8d993989
+
+	measure 'Low Rating Rate (100+ ratings)' = IF([Rated Closed Complaints] >= 100, [Low Rating Rate])
+		formatString: 0.0%
+		lineageTag: 8744ba5f-237d-461b-a897-6f9772ae09cb
+
+	measure 'Road and Drain Complaints' = CALCULATE([Total Complaints], Grievances[Category] IN {"Road Maintenance(Engg)", "Road Infrastructure", "Storm Water Drain(SWD)"})
+		formatString: #,0
+		lineageTag: 92c7ceda-a9f8-4fca-a906-c688148581e7
+
+	measure 'Road and Drain per Year' = DIVIDE([Road and Drain Complaints], DISTINCTCOUNT(Grievances[Year]))
+		formatString: #,0
+		lineageTag: 9430eee5-51e2-4baf-9a4b-eb89f9cc0e52
+
+	column 'Complaint ID'
+		dataType: string
+		lineageTag: 8376d45a-11c0-4fe2-a7e5-2a49a9fec662
+		summarizeBy: none
+		sourceColumn: complaint_id
+
+	column 'Filed At'
+		dataType: dateTime
+		formatString: dd mmm yyyy hh:nn
+		lineageTag: 80eab937-461a-45cd-be35-11b317a379ce
+		summarizeBy: none
+		sourceColumn: filed_at
+
+	column Category
+		dataType: string
+		lineageTag: e3b4209a-8dd8-4a77-b827-801394a51b14
+		summarizeBy: none
+		sourceColumn: category
+
+	column 'Sub Category'
+		dataType: string
+		lineageTag: b59d318f-faeb-44af-8b6a-ff83dd373135
+		summarizeBy: none
+		sourceColumn: sub_category
+
+	column Zone
+		dataType: string
+		lineageTag: 556748aa-4a30-442b-941e-942257a4fec3
+		summarizeBy: none
+		sourceColumn: zone
+
+	column Ward
+		dataType: string
+		lineageTag: 50943662-466d-44d0-bc31-6f1ede7dbe42
+		summarizeBy: none
+		sourceColumn: ward
+
+	column Channel
+		dataType: string
+		lineageTag: d208d8e7-793e-43be-92b1-9ed5042365cf
+		summarizeBy: none
+		sourceColumn: channel
+
+	column Status
+		dataType: string
+		lineageTag: ff742813-9a5b-4668-8e87-fd5d6c6dd68a
+		summarizeBy: none
+		sourceColumn: status
+
+	column Rating
+		dataType: int64
+		formatString: 0
+		lineageTag: 9fec28eb-5f40-449d-b1be-a244525a89a3
+		summarizeBy: none
+		sourceColumn: rating
+
+	column 'Staff Role'
+		dataType: string
+		lineageTag: b1f4e158-9b73-4715-beaf-e8cbfde16299
+		summarizeBy: none
+		sourceColumn: staff_role
+
+	column Date
+		dataType: dateTime
+		formatString: dd mmm yyyy
+		lineageTag: dcad774f-b2a0-48f6-9c91-a9f1c1204217
+		summarizeBy: none
+		sourceColumn: filed_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: db37bce9-ce8a-4874-94b6-084cfb4a5f8e
+		summarizeBy: none
+		sourceColumn: filed_month
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Month Number'
+		dataType: int64
+		formatString: 0
+		lineageTag: 49f3e9ab-6a70-4e36-bcbf-5e0d2dea063a
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column 'Calendar Month'
+		dataType: string
+		lineageTag: f145d96c-9fd2-480e-9e32-ff50352a1d2b
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: 'Month Number'
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 322b96cd-6a84-4759-807f-126e0d61fe27
+		summarizeBy: none
+		sourceColumn: filed_year
+
+	column 'Ward Layout'
+		dataType: string
+		lineageTag: b20b840e-248d-4abe-aac4-c7e5ce55cbcf
+		summarizeBy: none
+		sourceColumn: ward_system
+
+	column 'Status Group'
+		dataType: string
+		lineageTag: 78f4f2a1-0504-481f-8bdd-896395d859e0
+		summarizeBy: none
+		sourceColumn: status_group
+
+	column 'Low Rating Flag'
+		dataType: int64
+		formatString: 0
+		lineageTag: e2b2e561-0f5b-4bc6-a08b-19b95c7ee82f
+		summarizeBy: none
+		sourceColumn: low_rating
+
+	column 'Closing Note Type'
+		dataType: string
+		lineageTag: 2ae75cc2-ecb7-4654-add4-738f5ccd4b28
+		summarizeBy: none
+		sourceColumn: remark_type
+
+	partition Grievances = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents("C:\Users\Dell\Desktop\Bengaluru-Civic-Pulse\data\grievances_clean.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"filed_at", type datetime}, {"filed_date", type date}, {"filed_month", type date}, {"rating", Int64.Type}, {"low_rating", Int64.Type}, {"month_num", Int64.Type}, {"filed_year", Int64.Type}})
+				in
+				    Typed
+
