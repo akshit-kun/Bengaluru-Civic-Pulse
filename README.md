@@ -25,10 +25,10 @@ But closed by whom, and fixed for whom? When a complaint is closed, the citizen 
 
 | | Finding |
 |:-:|---|
-| ⭐ | **38.6% of rated "Closed" complaints got only 1 or 2 stars.** More than one in three citizens who rated a closed complaint were unhappy with it. |
-| 📝 | **The closing note tells you nothing.** The same one-word notes ("attended", "resolved", "cleared") top the list for both 1–2 star *and* 4–5 star complaints. "Attended" alone closes 3,234 low-rated and 5,923 high-rated complaints. |
-| ⏳ | **Some complaints are closed with only a promise.** Notes such as *"action will be taken"* and *"action initiated"* appear **592 times** among the most common notes on rated, closed complaints. The complaint is closed before the work is done. |
-| ⚠️ | **Caveat:** only about **3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
+| 1 | **38.6% of rated "Closed" complaints got only 1 or 2 stars.** More than one in three citizens who rated a closed complaint were unhappy with it. |
+| 2 | **The closing note tells you nothing.** The same one-word notes ("attended", "resolved", "cleared") top the list for both 1–2 star *and* 4–5 star complaints. "Attended" alone closes 3,234 low-rated and 5,923 high-rated complaints. |
+| 3 | **Some complaints are closed with only a promise.** Notes such as *"action will be taken"* and *"action initiated"* appear **592 times** among the most common notes on rated, closed complaints. The complaint is closed before the work is done. |
+| 4 | **Caveat:** only about **3%** of closed complaints are rated at all (40,794 of 12,28,233). Unhappy citizens may be more likely to leave a rating, so the 38.6% describes *citizens who rated*, not every complaint. |
 
 ## 📊 The dashboard
 
